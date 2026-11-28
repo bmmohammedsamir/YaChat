@@ -152,7 +152,9 @@ export default function ChatRoute() {
   const presetsQuery = useGetPresetsQuery({ enabled: isAuthenticated });
 
   const isTemporaryChat = isTemporaryConversation(conversation);
-  const forceTemporaryChat = isForcedTemporaryRetention(startupConfig?.interface?.retentionMode);
+  const isGuestTrialUser = user?.email?.toLowerCase() === 'guest@yachat.app';
+  const forceTemporaryChat =
+    isGuestTrialUser || isForcedTemporaryRetention(startupConfig?.interface?.retentionMode);
 
   useEffect(() => {
     if (conversationId === Constants.NEW_CONVO) {

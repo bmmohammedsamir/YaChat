@@ -17,10 +17,12 @@ export type UseTemporaryChatResult = {
 };
 
 export default function useTemporaryChat(): UseTemporaryChatResult {
-  const { isTemporary, setIsTemporary, config } = useChatSettings();
+  const { isTemporary, setIsTemporary, config, auth } = useChatSettings();
   const conversation = useRecoilValue(store.conversationByIndex(0));
   const isSubmitting = useIsSubmitting(0);
-  const isEnforced = isForcedTemporaryRetention(config.retentionMode);
+  const isEnforced =
+    auth.user?.email?.toLowerCase() === 'guest@yachat.app' ||
+    isForcedTemporaryRetention(config.retentionMode);
 
   const toggle = useCallback(() => {
     if (isEnforced) {

@@ -163,6 +163,18 @@ router.use('/v1/conversations', conversations);
 router.use('/v1', openai);
 
 router.use(requireJwtAuth);
+// Enforce temporary-only chats exclusively for the guest trial account
+router.use((req, _res, next) => {
+  if (
+    req.user?.email?.toLowerCase() === 'guest@yachat.app' &&
+    req.body &&
+    typeof req.body === 'object' &&
+    !Array.isArray(req.body)
+  ) {
+    req.body.isTemporary = true;
+  }
+  next();
+});
 // Capture the short-lived trigger identity immediately after authentication. Downstream
 // middleware reads this stable decision instead of re-verifying an expired token.
 router.use((req, _res, next) => {
