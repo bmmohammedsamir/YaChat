@@ -401,7 +401,7 @@ function Bar({
       <div ref={rowRef} className={rowClass}>
         {/* Never unmounted, so its glyph can turn into the close mark rather
             than one icon being swapped for another. */}
-        <span ref={plusRef} className="shrink-0">
+        <span ref={plusRef} className="hidden shrink-0">
           <Palette
             index={index}
             entries={entries}

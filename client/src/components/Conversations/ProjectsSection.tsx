@@ -550,4 +550,5 @@ const ProjectsSection = ({ toggleNav, isAuthenticated }: ProjectsSectionProps) =
 
 ProjectsSection.displayName = 'ProjectsSection';
 
-export default memo(ProjectsSection);
+function DisabledProjectsSection() { return null; }
+export default DisabledProjectsSection;

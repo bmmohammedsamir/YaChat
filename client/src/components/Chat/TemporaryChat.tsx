@@ -11,7 +11,7 @@ export function TemporaryChat() {
   const tooltipDescription = useShortcutHint('toggleTemporaryChat', localize('com_ui_temporary'));
   const ariaKey = useShortcutAriaKey('toggleTemporaryChat');
 
-  if (!show) {
+  if (true || !show) {
     return null;
   }
 
@@ -48,7 +48,7 @@ export function TemporaryChat() {
  * needs a persistent, read-only cue in the header. `role="status"` carries the
  * mode change to assistive technology, which matters most below `md` where the
  * label is visually hidden and only the icon remains. */
-export function TemporaryChatIndicator() {
+export function TemporaryChatIndicator() { return null;
   const localize = useLocalize();
   const { isActive } = useTemporaryChat();
 

@@ -141,7 +141,7 @@ function Header({
       <div className={cn('flex shrink-0 items-center gap-2', hiddenBehindNav)}>
         {showTemporaryChat && <TemporaryChatIndicator />}
         {!isNewChat && <NewChat className={isSmallScreen ? undefined : 'hidden'} />}
-        {sessionRail && parentConversationId == null && (
+        {false && sessionRail && parentConversationId == null && (
           <Session
             key={routeConversationId ?? Constants.NEW_CONVO}
             conversationId={routeConversationId ?? Constants.NEW_CONVO}
@@ -150,7 +150,7 @@ function Header({
             autoOpen={interfaceConfig.sessionRailAutoOpen !== false}
           />
         )}
-        {startupConfig != null && !sessionRail && !isNewChat && parentConversationId == null && (
+        {false && startupConfig != null && !sessionRail && !isNewChat && parentConversationId == null && (
           <BackgroundTasksButton
             key={routeConversationId}
             conversationId={routeConversationId}

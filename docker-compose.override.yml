@@ -1,0 +1,31 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yachat-custom:latest
+    env_file:
+      - .env
+    ports: !override
+      - "127.0.0.1:3080:3080"
+    depends_on: !override
+      - mongodb
+    volumes:
+      - ./custom-assets/logo.svg:/app/client/dist/assets/logo.svg
+      - ./librechat.yaml:/app/librechat.yaml
+
+  mongodb:
+    command: mongod --noauth --wiredTigerCacheSizeGB 0.25
+    mem_limit: 350m
+
+  rag_api:
+    profiles: ["disabled"]
+
+  vectordb:
+    profiles: ["disabled"]
+
+  meilisearch:
+    profiles: ["disabled"]
+
+  admin-panel:
+    profiles: ["disabled"]
