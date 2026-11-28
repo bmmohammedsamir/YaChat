@@ -30,26 +30,11 @@ function staticCache(staticPath, options = {}) {
     if (process.env.NODE_ENV?.toLowerCase() !== 'production') {
       return;
     }
-    if (noCache) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      return;
-    }
-    if (filePath && filePath.includes('/dist/images/')) {
-      return;
-    }
-    const fileName = filePath ? path.basename(filePath) : '';
-
-    if (
-      fileName === 'index.html' ||
-      fileName.endsWith('.webmanifest') ||
-      fileName === 'manifest.json' ||
-      fileName === 'sw.js' ||
-      fileName === 'sw-heal.js'
-    ) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    } else {
-      res.setHeader('Cache-Control', `public, max-age=${maxAge}, s-maxage=${sMaxAge}`);
-    }
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.setHeader('Surrogate-Control', 'no-store');
+    return;
   };
 
   if (skipGzipScan) {

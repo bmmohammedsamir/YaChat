@@ -100,6 +100,7 @@ export default defineConfig(({ command }) => ({
     lazyChunkGuard(),
     copyPublicAssets(),
     VitePWA({
+      selfDestroying: true,
       /** `auto` emits a parser-blocking `<script>` at the end of `<head>`. On a slow
        *  HTTP/1.1 link it queues behind every modulepreload, so the body, and with it
        *  the loading canvas, cannot paint until most of the bundle has downloaded.
@@ -164,8 +165,8 @@ export default defineConfig(({ command }) => ({
       },
       includeAssets: [],
       manifest: {
-        name: 'LibreChat',
-        short_name: 'LibreChat',
+        name: 'YaChat',
+        short_name: 'YaChat',
         display: 'standalone',
         background_color: '#000000',
         theme_color: '#009688',
