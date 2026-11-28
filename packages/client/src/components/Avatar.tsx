@@ -36,7 +36,7 @@ const Avatar: React.FC<AvatarProps> = ({
 
   const imageSrc = useMemo(() => {
     if (!avatarSeed || imageError) return '';
-    return (user?.avatar ?? '') || avatarSrc || '';
+    return (user?.avatar ?? '') || 'assets/favicon.svg';
   }, [user?.avatar, avatarSrc, avatarSeed, imageError]);
 
   const handleImageLoad = useCallback(() => {
@@ -58,7 +58,7 @@ const Avatar: React.FC<AvatarProps> = ({
         className={`bg-avatar-fill text-avatar-text ring-avatar-edge/10 relative flex items-center justify-center rounded-full p-1 ring-1 ${className}`}
         aria-hidden="true"
       >
-        <UserIcon />
+        <img src="assets/favicon.svg" alt="YaChat" className="h-full w-full rounded-full object-cover" />
       </div>
     ),
     [size, className],

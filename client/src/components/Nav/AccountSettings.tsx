@@ -2,7 +2,7 @@ import { useState, memo, useRef } from 'react';
 import { useSetAtom } from 'jotai';
 import { useSetRecoilState } from 'recoil';
 import * as Menu from '@ariakit/react/menu';
-import { GearIcon, Avatar } from '@librechat/client';
+import { GearIcon } from '@librechat/client';
 import {
   Archive,
   ChevronRight,
@@ -126,7 +126,7 @@ function AccountSettings({ collapsed = false }: { collapsed?: boolean }) {
       >
         <div className={collapsed ? 'size-7 shrink-0' : 'h-8 w-8 shrink-0'}>
           <div className="relative flex">
-            <Avatar user={user} size={collapsed ? 28 : 32} />
+            <img src="assets/favicon.svg" alt={user?.name ?? user?.username ?? 'YaChat'} className={collapsed ? 'h-7 w-7 rounded-full object-cover' : 'h-8 w-8 rounded-full object-cover'} />
           </div>
         </div>
         {!collapsed && (
