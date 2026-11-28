@@ -155,10 +155,6 @@ function AccountSettings({ collapsed = false }: { collapsed?: boolean }) {
           privacyPolicyURL={privacyPolicyUrl}
           onShowShortcuts={() => setShowShortcutsDialog(true)}
         />
-        <Menu.MenuItem onClick={() => setShowArchived(true)} className="select-item text-sm">
-          <Archive className="icon-md" aria-hidden="true" />
-          {localize('com_nav_archived_chats')}
-        </Menu.MenuItem>
 
         <Menu.MenuSeparator className="bg-surface-hover -mx-1 my-1 h-px border-0" />
         <Menu.MenuItem onClick={() => logout()} className="select-item text-sm">
@@ -166,13 +162,6 @@ function AccountSettings({ collapsed = false }: { collapsed?: boolean }) {
           {localize('com_nav_log_out')}
         </Menu.MenuItem>
       </Menu.Menu>
-      {showArchived && (
-        <ArchivedChatsModal
-          open={showArchived}
-          onOpenChange={setShowArchived}
-          triggerRef={accountSettingsButtonRef}
-        />
-      )}
     </Menu.MenuProvider>
   );
 }
