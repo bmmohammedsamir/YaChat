@@ -146,12 +146,6 @@ function ConvoOptions({
         icon: <Pen className="icon-sm text-text-primary me-2" aria-hidden="true" />,
       },
       {
-        label: localize(isArchived ? 'com_ui_unarchive' : 'com_ui_archive'),
-        onClick: handleArchiveClick,
-        hideOnClick: false,
-        icon: renderArchiveIcon(isArchiveLoading, isArchived, 'icon-sm me-2 text-text-primary'),
-      },
-      {
         label: localize('com_ui_delete'),
         onClick: deleteHandler,
         icon: <Trash className="icon-sm text-text-primary me-2" aria-hidden="true" />,
@@ -193,14 +187,6 @@ function ConvoOptions({
       <>
         {controller}
         <div className="flex items-center gap-0.5">
-          <button
-            aria-label={localize(isArchived ? 'com_ui_unarchive' : 'com_ui_archive')}
-            className={buttonClassName}
-            onClick={handleArchiveClick}
-            disabled={isArchiveLoading}
-          >
-            {renderArchiveIcon(isArchiveLoading, isArchived, 'icon-md text-text-secondary')}
-          </button>
           <button
             aria-label={localize('com_ui_delete')}
             className={buttonClassName}
