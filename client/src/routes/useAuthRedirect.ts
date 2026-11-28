@@ -1,11 +1,9 @@
 import { useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { buildLoginRedirectUrl } from 'librechat-data-provider';
+import { useLocation } from 'react-router-dom';
 import { useAuthContext } from '~/hooks';
 
 export default function useAuthRedirect() {
   const { user, roles, isAuthenticated } = useAuthContext();
-  const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
@@ -14,15 +12,22 @@ export default function useAuthRedirect() {
         return;
       }
 
-      navigate(buildLoginRedirectUrl(location.pathname, location.search, location.hash), {
-        replace: true,
-      });
+      if (location.pathname === '/guest' || location.pathname.startsWith('/login')) {
+        return;
+      }
+
+      const target = `${location.pathname}${location.search}${location.hash}`;
+      const nextUrl =
+        target && target !== '/'
+          ? `/guest?redirectTo=${encodeURIComponent(target)}`
+          : '/guest';
+      window.location.replace(nextUrl);
     }, 300);
 
     return () => {
       clearTimeout(timeout);
     };
-  }, [isAuthenticated, navigate, location]);
+  }, [isAuthenticated, location]);
 
   return {
     user,
