@@ -156,11 +156,15 @@ function AccountSettings({ collapsed = false }: { collapsed?: boolean }) {
           onShowShortcuts={() => setShowShortcutsDialog(true)}
         />
 
-        <Menu.MenuSeparator className="bg-surface-hover -mx-1 my-1 h-px border-0" />
-        <Menu.MenuItem onClick={() => logout()} className="select-item text-sm">
-          <LogOut className="icon-md" aria-hidden="true" />
-          {localize('com_nav_log_out')}
-        </Menu.MenuItem>
+        {user?.email?.toLowerCase() !== 'guest@yachat.app' && (
+          <>
+            <Menu.MenuSeparator className="bg-surface-hover -mx-1 my-1 h-px border-0" />
+            <Menu.MenuItem onClick={() => logout()} className="select-item text-sm">
+              <LogOut className="icon-md" aria-hidden="true" />
+              {localize('com_nav_log_out')}
+            </Menu.MenuItem>
+          </>
+        )}
       </Menu.Menu>
     </Menu.MenuProvider>
   );

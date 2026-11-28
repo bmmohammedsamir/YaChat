@@ -69,7 +69,17 @@ const getCloudFrontAuthCookieRefreshResult = (req, res) => {
 
 const ldapAuth = !!process.env.LDAP_URL && !!process.env.LDAP_USER_SEARCH_BASE;
 //Local
-router.post('/logout', middleware.requireJwtAuth, logoutController);
+router.post(
+  '/logout',
+  middleware.requireJwtAuth,
+  (req, res, next) => {
+    if (req.user?.email?.toLowerCase() === 'guest@yachat.app') {
+      return res.status(403).json({ message: 'Logout is disabled for the guest account.' });
+    }
+    next();
+  },
+  logoutController,
+);
 router.post(
   '/login',
   requirePreAuthTenantContext,
