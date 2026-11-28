@@ -1004,4 +1004,5 @@ const ChatFilterMenu = () => {
   );
 };
 
-export default memo(ChatFilterMenu);
+function DisabledChatFilterMenu() { return null; }
+export default DisabledChatFilterMenu;
