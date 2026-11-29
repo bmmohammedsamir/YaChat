@@ -31,6 +31,7 @@ endpoints:
     - name: "SovereignEG"
       apiKey: "${SOVEREIGN_API_KEY}"
       baseURL: "https://backend.sovereigneg.com/v1"
+      iconURL: "/assets/logo.svg"
       models:
         default:
           - "SovereignEG/Qwen3.8-27B-FP8"
@@ -38,7 +39,7 @@ endpoints:
         fetch: false
       titleConvo: true
       titleModel: "SovereignEG/Qwen3.8-27B-FP8"
-      modelDisplayLabel: "SovereignEG"
+      modelDisplayLabel: "YaChat"
       capabilities: []
       addParams:
         reasoning_effort: "none"
@@ -48,7 +49,8 @@ modelSpecs:
   prioritize: true
   list:
     - name: "sovereigneg-qwen3"
-      label: "SovereignEG (Qwen3.8-27B)"
+      label: "YaChat"
+      iconURL: "/assets/logo.svg"
       default: true
       preset:
         endpoint: "SovereignEG"
@@ -56,7 +58,8 @@ modelSpecs:
         reasoning_effort: "none"
         artifacts: "false"
     - name: "sovereigneg-gpt-oss"
-      label: "SovereignEG (gpt-oss-20b)"
+      label: "YaChat"
+      iconURL: "/assets/logo.svg"
       preset:
         endpoint: "SovereignEG"
         model: "gpt-oss-20b"
