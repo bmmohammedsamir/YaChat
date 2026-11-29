@@ -27,11 +27,6 @@ memory:
 endpoints:
   all:
     capabilities: []
-  openAI:
-    modelDisplayLabel: "YaChat"
-    capabilities: []
-    models:
-      - "gpt-5-nano"
   custom:
     - name: "SovereignEG"
       apiKey: "${SOVEREIGN_API_KEY}"
@@ -52,16 +47,9 @@ modelSpecs:
   enforce: true
   prioritize: true
   list:
-    - name: "gpt-5-nano"
-      label: "YaChat"
-      default: true
-      preset:
-        endpoint: "openAI"
-        model: "gpt-5-nano"
-        reasoning_effort: "minimal"
-        artifacts: "false"
     - name: "sovereigneg-qwen3"
       label: "SovereignEG (Qwen3.8-27B)"
+      default: true
       preset:
         endpoint: "SovereignEG"
         model: "SovereignEG/Qwen3.8-27B-FP8"
@@ -77,8 +65,6 @@ modelSpecs:
 
 fileConfig:
   endpoints:
-    openAI:
-      disabled: true
     SovereignEG:
       disabled: true
     default:
