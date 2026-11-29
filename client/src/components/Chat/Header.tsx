@@ -115,6 +115,17 @@ function Header({
           hiddenBehindNav,
         )}
       >
+        <a
+          href="/c/new"
+          aria-label="YaChat"
+          className="flex shrink-0 items-center gap-2 select-none"
+        >
+          <img
+            src="/assets/logo.svg"
+            alt="YaChat"
+            className="h-7 w-auto object-contain"
+          />
+        </a>
         {parentConversationId != null && (
           <SubagentThreadLink threadId={parentConversationId} labelClassName="hidden lg:inline" />
         )}
