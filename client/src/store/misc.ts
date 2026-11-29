@@ -34,7 +34,7 @@ const customShortcuts = atomWithLocalStorage<Record<string, ShortcutOverride>>(
 );
 
 /** When false, no keyboard shortcut fires and the UI stops advertising them. */
-const shortcutsEnabled = atomWithLocalStorage<boolean>('keyboardShortcutsEnabled', true);
+const shortcutsEnabled = atomWithLocalStorage<boolean>('keyboardShortcutsEnabled', false);
 
 export default {
   hideBannerHint,

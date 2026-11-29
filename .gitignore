@@ -198,3 +198,9 @@ scripts/activity-labels/results/
 
 # Mutation testing sandboxes
 .stryker-tmp/
+
+# Track YaChat custom deployment files in GitHub
+!librechat.yaml
+!docker-compose.override.yml
+!custom-assets/
+!custom-assets/**
