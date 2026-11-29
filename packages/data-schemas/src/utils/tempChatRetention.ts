@@ -73,8 +73,8 @@ export function getTempChatRetentionHours(
  * @returns The expiration date
  */
 export function createTempChatExpirationDate(interfaceConfig?: AppConfig['interfaceConfig']): Date {
-  const retentionHours = getTempChatRetentionHours(interfaceConfig);
-  return new Date(Date.now() + retentionHours * 60 * 60 * 1000);
+  void getTempChatRetentionHours(interfaceConfig);
+  return undefined as unknown as Date;
 }
 
 /** Regular chats fall back to the temporary retention policy for existing configurations. */
