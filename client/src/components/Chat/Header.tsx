@@ -123,7 +123,7 @@ function Header({
           <img
             src="/assets/logo.svg"
             alt="YaChat"
-            className="h-7 w-auto object-contain"
+            className="h-7 w-auto object-contain dark:invert"
           />
         </a>
         {parentConversationId != null && (

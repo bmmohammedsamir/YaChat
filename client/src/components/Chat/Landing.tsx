@@ -169,7 +169,7 @@ export default function Landing({ centerFormOnLanding }: { centerFormOnLanding: 
         <img
           src="/assets/logo.svg"
           alt="YaChat"
-          className="mb-4 h-12 w-auto object-contain select-none"
+          className="mb-4 h-12 w-auto object-contain select-none dark:invert"
         />
         <div
           className={`flex ${textHasMultipleLines ? 'flex-col' : 'flex-col md:flex-row'} items-center justify-center gap-2`}
