@@ -204,3 +204,4 @@ scripts/activity-labels/results/
 !docker-compose.override.yml
 !custom-assets/
 !custom-assets/**
+uptime-kuma-data/

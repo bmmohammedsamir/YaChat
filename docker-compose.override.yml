@@ -1,5 +1,6 @@
 services:
   api:
+    mem_limit: 1280m
     build:
       context: .
       dockerfile: Dockerfile
@@ -17,6 +18,16 @@ services:
   mongodb:
     command: mongod --noauth --wiredTigerCacheSizeGB 0.5
     mem_limit: 1024m
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./uptime-kuma-data:/app/data
+    mem_limit: 320m
 
   rag_api:
     profiles: ["disabled"]
