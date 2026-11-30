@@ -15,8 +15,8 @@ services:
       - ./librechat.yaml:/app/librechat.yaml
 
   mongodb:
-    command: mongod --noauth --wiredTigerCacheSizeGB 0.25
-    mem_limit: 350m
+    command: mongod --noauth --wiredTigerCacheSizeGB 0.5
+    mem_limit: 1024m
 
   rag_api:
     profiles: ["disabled"]
