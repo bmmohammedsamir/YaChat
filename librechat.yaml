@@ -36,10 +36,13 @@ endpoints:
       models:
         default:
           - "SovereignEG/Qwen3.8-27B-FP8"
-          - "gpt-oss-20b"
         fetch: false
-      titleConvo: true
-      titleModel: "SovereignEG/Qwen3.8-27B-FP8"
+      tokenConfig:
+        SovereignEG/Qwen3.8-27B-FP8:
+          prompt: 0
+          completion: 0
+          context: 16384
+      titleConvo: false
       modelDisplayLabel: "YaChat"
       capabilities: []
       addParams:
@@ -57,14 +60,7 @@ modelSpecs:
         endpoint: "SovereignEG"
         model: "SovereignEG/Qwen3.8-27B-FP8"
         reasoning_effort: "none"
-        artifacts: "false"
-    - name: "sovereigneg-gpt-oss"
-      label: "YaChat"
-      iconURL: "/assets/logo.svg"
-      preset:
-        endpoint: "SovereignEG"
-        model: "gpt-oss-20b"
-        reasoning_effort: "low"
+        max_tokens: 4096
         artifacts: "false"
 
 fileConfig:
